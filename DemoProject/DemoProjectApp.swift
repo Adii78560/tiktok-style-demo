@@ -9,9 +9,20 @@ import SwiftUI
 
 @main
 struct DemoProjectApp: App {
+    @StateObject private var likesStore = LikesStore()
+    
+    init() {
+        // Force dark mode and customize appearance
+        UIView.appearance().overrideUserInterfaceStyle = .dark
+        UITabBar.appearance().backgroundColor = .black
+        UITabBar.appearance().unselectedItemTintColor = .gray
+    }
+    
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            MainTabView()
+                .environmentObject(likesStore)
+                .preferredColorScheme(.dark)
         }
     }
 }
